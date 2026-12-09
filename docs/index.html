@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Activity - Kalid Adem</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --lime:#84cc16;--green:#22c55e;--teal:#14b8a6;--sky:#0ea5e9;
+  --bg:#060a04;--surface:rgba(132,204,22,0.06);--glass:rgba(132,204,22,0.08);
+  --glass-border:rgba(34,197,94,0.2);--text:#e2e8f0;--text-dim:#94a3b8;
+  --radius:16px;--glow:0 0 40px rgba(132,204,22,0.1);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.6}
+.bg-mesh{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg-mesh .orb{position:absolute;border-radius:50%;filter:blur(80px);animation:float 20s ease-in-out infinite}
+.bg-mesh .orb:nth-child(1){width:500px;height:500px;background:radial-gradient(circle,rgba(132,204,22,0.12),transparent 70%);top:-10%;left:-5%}
+.bg-mesh .orb:nth-child(2){width:400px;height:400px;background:radial-gradient(circle,rgba(34,197,94,0.1),transparent 70%);bottom:10%;right:-5%;animation-delay:-7s}
+.bg-mesh .orb:nth-child(3){width:350px;height:350px;background:radial-gradient(circle,rgba(14,184,166,0.08),transparent 70%);top:40%;left:30%;animation-delay:-14s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.1)}66%{transform:translate(-20px,30px) scale(0.9)}}
+.container{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(6,10,4,0.75);border-bottom:1px solid var(--glass-border)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px}
+.nav-icon{width:28px;height:28px}
+.nav-brand{font-size:1.2rem;font-weight:700;color:var(--lime);text-decoration:none}
+.hero{padding:110px 0 50px;text-align:center}
+.badge{display:inline-flex;gap:8px;padding:6px 16px;background:var(--glass);border:1px solid var(--glass-border);border-radius:999px;font-size:0.75rem;color:var(--lime);letter-spacing:1.5px;margin-bottom:20px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:14px}
+.hero h1 .accent{background:linear-gradient(135deg,var(--lime),var(--green),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1rem;color:var(--text-dim);max-width:600px;margin:0 auto 30px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:60px}
+.stat{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:24px;text-align:center;backdrop-filter:blur(10px)}
+.stat-num{font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--lime),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:0.8rem;color:var(--text-dim);margin-top:4px}
+.section-title{font-size:1.5rem;font-weight:700;text-align:center;margin-bottom:32px}.section-title .accent{color:var(--lime)}
+.contrib-visual{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:30px;backdrop-filter:blur(10px);margin-bottom:60px;text-align:center}
+.contrib-grid{display:grid;grid-template-columns:repeat(52,1fr);gap:2px;margin:20px auto;max-width:800px}
+.contrib-cell{aspect-ratio:1;border-radius:2px;background:rgba(132,204,22,0.05)}
+.contrib-cell.l1{background:rgba(132,204,22,0.15)}.contrib-cell.l2{background:rgba(132,204,22,0.3)}
+.contrib-cell.l3{background:rgba(132,204,22,0.5)}.contrib-cell.l4{background:rgba(132,204,22,0.75)}
+.contrib-legend{display:flex;justify-content:center;gap:8px;align-items:center;margin-top:12px;font-size:0.75rem;color:var(--text-dim)}
+.contrib-legend span{width:12px;height:12px;border-radius:2px;display:inline-block}
+.workflow-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:24px;backdrop-filter:blur(10px);margin-bottom:60px}
+.workflow-card h3{color:var(--lime);margin-bottom:12px;font-size:1.1rem}
+.workflow-card pre{background:rgba(0,0,0,0.3);border-radius:8px;padding:16px;overflow-x:auto;font-size:0.8rem;color:var(--green);line-height:1.6;font-family:'Fira Code',monospace}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:60px}
+.project{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:20px;backdrop-filter:blur(10px);transition:transform 0.2s,border-color 0.2s}
+.project:hover{transform:translateY(-3px);border-color:var(--lime)}
+.project h4{font-size:1rem;margin-bottom:6px;color:var(--lime)}
+.project p{font-size:0.85rem;color:var(--text-dim)}
+.project .lang{display:inline-block;padding:2px 10px;border-radius:999px;font-size:0.7rem;font-weight:600;margin-top:8px;background:rgba(132,204,22,0.1);color:var(--lime)}
+.philosophy{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:30px;backdrop-filter:blur(10px);margin-bottom:60px}
+.philosophy blockquote{border-left:3px solid var(--lime);padding-left:16px;font-style:italic;color:var(--text-dim);margin:12px 0}
+.tech-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:60px}
+.tech-tag{padding:8px 16px;background:var(--glass);border:1px solid var(--glass-border);border-radius:999px;font-size:0.82rem;color:var(--text-dim)}
+footer{text-align:center;padding:40px 0;border-top:1px solid var(--glass-border);color:var(--text-dim);font-size:0.85rem}
+footer a{color:var(--lime);text-decoration:none}
+.chat-toggle{position:fixed;bottom:24px;right:24px;z-index:200;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--lime),var(--green));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(132,204,22,0.25);transition:transform 0.3s}
+.chat-toggle:hover{transform:scale(1.1)}
+.chat-toggle svg{width:28px;height:28px;fill:#000}
+.chat-panel{position:fixed;bottom:90px;right:24px;z-index:200;width:380px;max-height:500px;border-radius:var(--radius);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(6,10,4,0.92);border:1px solid var(--glass-border);display:none;flex-direction:column;box-shadow:var(--glow)}
+.chat-panel.open{display:flex}
+.chat-header{padding:14px;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center}
+.chat-header h3{font-size:0.95rem;color:var(--lime)}
+.chat-close{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:1.3rem}
+.chat-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:200px;max-height:340px}
+.chat-msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:0.85rem;line-height:1.5}
+.chat-msg.bot{background:rgba(132,204,22,0.08);border:1px solid rgba(132,204,22,0.12);align-self:flex-start}
+.chat-msg.user{background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.15);align-self:flex-end}
+.chat-input-area{padding:12px;border-top:1px solid var(--glass-border);display:flex;gap:8px}
+.chat-input-area input{flex:1;background:rgba(132,204,22,0.05);border:1px solid var(--glass-border);border-radius:999px;padding:10px 16px;color:var(--text);font-size:0.85rem;outline:none}
+.chat-input-area input:focus{border-color:var(--lime)}
+.chat-input-area input::placeholder{color:var(--text-dim)}
+.chat-input-area button{background:var(--lime);border:none;border-radius:50%;width:38px;height:38px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chat-input-area button svg{width:18px;height:18px;fill:#000}
+@media(max-width:768px){.stats-row{grid-template-columns:repeat(2,1fr)}.contrib-grid{grid-template-columns:repeat(26,1fr)}.chat-panel{width:calc(100% - 32px);right:16px;bottom:84px}}
+</style>
+</head>
+<body>
+<div class="bg-mesh"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<nav><div class="nav-inner">
+<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="#84cc16" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+<a href="#" class="nav-brand">GitHub Docs</a>
+</div></nav>
+
+<div class="container">
+<section class="hero">
+  <div class="badge">COMMITS &middot; CONSISTENCY &middot; AUTOMATION &middot; GROWTH</div>
+  <h1>Daily <span class="accent">GitHub Activity</span></h1>
+  <p>Automated daily contributions and consistent coding practice. Building the habit of shipping code every single day through GitHub Actions workflows.</p>
+</section>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-num">365+</div><div class="stat-label">Day Streak Goal</div></div>
+  <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Automated Commits</div></div>
+  <div class="stat"><div class="stat-num">12 PM</div><div class="stat-label">Daily EAT Trigger</div></div>
+  <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Active Repositories</div></div>
+</div>
+
+<h2 class="section-title">Contribution <span class="accent">Graph</span></h2>
+<div class="contrib-visual">
+  <p style="color:var(--text-dim);font-size:0.85rem;margin-bottom:12px">Simulated contribution activity across the year</p>
+  <div class="contrib-grid" id="contribGrid"></div>
+  <div class="contrib-legend">Less <span style="background:rgba(132,204,22,0.05)"></span><span style="background:rgba(132,204,22,0.15)"></span><span style="background:rgba(132,204,22,0.3)"></span><span style="background:rgba(132,204,22,0.5)"></span><span style="background:rgba(132,204,22,0.75)"></span> More</div>
+</div>
+
+<h2 class="section-title">Workflow <span class="accent">Configuration</span></h2>
+<div class="workflow-card">
+  <h3>&#9881; daily-commit.yml</h3>
+  <pre>name: Daily Commit
+on:
+  schedule:
+    - cron: '0 9 * * *'   # 12:00 PM EAT
+  workflow_dispatch:       # Manual trigger
+
+jobs:
+  daily-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: date -u > .daily-heartbeat
+      - run: git add &amp;&amp; git commit &amp;&amp; git push</pre>
+</div>
+
+<h2 class="section-title">Active <span class="accent">Projects</span></h2>
+<div class="project-grid">
+  <div class="project"><h4>Kalid Portfolio</h4><p>Personal website with glass morphism UI and AI chatbot</p><span class="lang">HTML/CSS/JS</span></div>
+  <div class="project"><h4>Competitive Programming</h4><p>135+ LeetCode/Codeforces solutions in Python</p><span class="lang">Python</span></div>
+  <div class="project"><h4>Expense Tracker API</h4><p>RESTful Go backend with JWT auth and PostgreSQL</p><span class="lang">Go</span></div>
+  <div class="project"><h4>Kindi Hub</h4><p>CP trainee management system for ASTU</p><span class="lang">Go / React</span></div>
+  <div class="project"><h4>Marketplace</h4><p>Multi-vendor e-commerce platform</p><span class="lang">Next.js / Go</span></div>
+  <div class="project"><h4>GitHub Activity CLI</h4><p>Command-line tool for GitHub user stats</p><span class="lang">Go</span></div>
+</div>
+
+<h2 class="section-title">Coding <span class="accent">Philosophy</span></h2>
+<div class="philosophy">
+  <blockquote>"Consistency beats intensity. One commit a day keeps stagnation away."</blockquote>
+  <p style="margin-top:16px;color:var(--text-dim);font-size:0.9rem">This repository embodies the principle that daily practice compounds into mastery. The automated workflow ensures the streak never breaks, while real project work builds actual skills. Every commit is a step forward — whether it's solving a LeetCode problem, pushing a feature, or refining a system design.</p>
+</div>
+
+<h2 class="section-title">Tech <span class="accent">Stack</span></h2>
+<div class="tech-tags">
+  <span class="tech-tag">GitHub Actions</span><span class="tech-tag">CI/CD</span><span class="tech-tag">YAML Workflows</span>
+  <span class="tech-tag">Git Automation</span><span class="tech-tag">Cron Scheduling</span>
+  <span class="tech-tag">Python</span><span class="tech-tag">Go</span><span class="tech-tag">React</span>
+</div>
+
+<footer><p>Built by <a href="https://github.com/Kthesword" target="_blank">Kalid Adem</a> &middot; Automated with GitHub Actions</p></footer>
+</div>
+
+<button class="chat-toggle" onclick="toggleChat()" aria-label="Open chat"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+<div class="chat-panel" id="chatPanel">
+<div class="chat-header"><h3>GitHub Assistant</h3><button class="chat-close" onclick="toggleChat()">&times;</button></div>
+<div class="chat-messages" id="chatMessages"><div class="chat-msg bot">Hey! Ask me about Kalid's GitHub activity, projects, automation setup, or coding philosophy!</div></div>
+<div class="chat-input-area"><input type="text" id="chatInput" placeholder="Ask about GitHub activity..." onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button></div>
+</div>
+
+<script>
+// Generate contribution grid
+const grid=document.getElementById('contribGrid');
+for(let i=0;i<364;i++){const c=document.createElement('div');c.className='contrib-cell';const r=Math.random();if(r>0.3)c.classList.add(r>0.85?'l4':r>0.7?'l3':r>0.5?'l2':'l1');grid.appendChild(c)}
+
+const KB=[
+{k:["about","what","overview","repo"],a:"This repository automates daily GitHub contributions using GitHub Actions. A cron job runs every day at 12:00 PM EAT (09:00 UTC) updating a heartbeat file and committing the change, ensuring consistent activity on Kalid's profile."},
+{k:["workflow","action","cron","automate","yml"],a:"The workflow uses GitHub Actions with a cron schedule (0 9 * * *) which fires at 12:00 PM Ethiopian time daily. It checks out the repo, configures git, updates a .daily-heartbeat file with the current UTC timestamp, commits, and pushes automatically."},
+{k:["streak","daily","commit","consistency"],a:"The daily commit system ensures Kalid's GitHub contribution graph stays green every day. Combined with real project work on 15+ repositories, this builds a visible track record of consistent coding practice."},
+{k:["project","repos","active","build"],a:"Kalid actively works on 15+ repos: Portfolio website (HTML/CSS/JS), Competitive Programming (135+ Python solutions), Expense Tracker API (Go), Kindi Hub (Go/React), Marketplace (Next.js/Go), GitHub Activity CLI (Go), Telegram AI bot, Web Capture tool, and more."},
+{k:["language","tech","stack","tool"],a:"Primary languages: Go for backend APIs and CLI tools, Python for competitive programming and automation, React/Next.js for frontends, HTML/CSS/JS for static sites. Tools: GitHub Actions for CI/CD, PostgreSQL for databases, JWT for auth."},
+{k:["a2sv","training","dsa"],a:"Kalid trained at A2SV (Africa to Silicon Valley), building strong DSA foundations in Python. The training focused on systematic problem-solving, pattern recognition, and algorithm design — evidenced by 135+ competitive programming solutions."},
+{k:["go","golang","backend"],a:"Go is Kalid's primary backend language. Projects include: Expense Tracker API (Gin + GORM + PostgreSQL + JWT), GitHub Activity CLI (stdlib only), GitHub Trending Repos scraper, and the Kindi Hub backend for trainee management."},
+{k:["developer","kalid","who"],a:"Kalid Adem is a junior fullstack developer from Ethiopia studying at ASTU. He trained at A2SV, mentors beginner students at ASTU MSJ, and builds with Go, Python, React, and Next.js. Contact: kjbuta@gmail.com"},
+{k:["github","profile","contribution"],a:"Kalid's GitHub profile (github.com/Kthesword) showcases 15+ repositories across Go, Python, React, and competitive programming. The daily commit workflow ensures the contribution graph stays active alongside real project work."},
+{k:["trigger","manual","dispatch"],a:"The workflow supports both automatic cron triggers and manual dispatch (workflow_dispatch). You can manually trigger a commit from the GitHub Actions tab at any time, in addition to the daily automated run."},
+{k:["heartbeat","file","timestamp"],a:"The .daily-heartbeat file stores a UTC timestamp updated each day by the workflow. It serves as the commit content — a minimal file change that creates a valid git commit without altering any project code."},
+{k:["philosophy","why","purpose","reason"],a:"Daily commits embody the belief that consistency beats intensity. One commit a day compounds into mastery over months. The automation handles the streak while real project work builds actual skills — every commit is a step forward."}
+];
+function toggleChat(){document.getElementById('chatPanel').classList.toggle('open')}
+function sendChat(){const i=document.getElementById('chatInput');const m=i.value.trim();if(!m)return;addMsg(m,'user');i.value='';setTimeout(()=>addMsg(getResp(m),'bot'),400)}
+function addMsg(t,c){const d=document.createElement('div');d.className='chat-msg '+c;d.textContent=t;const m=document.getElementById('chatMessages');m.appendChild(d);m.scrollTop=m.scrollHeight}
+function getResp(q){const l=q.toLowerCase();let best=null,bs=0;for(const e of KB){let s=0;for(const k of e.k)if(l.includes(k))s++;if(s>bs){bs=s;best=e}}return best&&bs>0?best.a:"I can tell you about the daily commit workflow, GitHub Actions automation, Kalid's 15+ active projects, his tech stack (Go, Python, React), A2SV training, or his coding philosophy. What interests you?"}
+</script>
+</body>
+</html>
